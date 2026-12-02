@@ -1,5 +1,5 @@
 // Service worker: deixa o site e o emulador funcionarem offline
-const CACHE = 'neogeo-player-v1';
+const CACHE = 'neogeo-player-v2';
 const SHELL = [
   './', 'index.html', 'manifest.webmanifest', 'css/style.css',
   'js/config.js', 'js/storage.js', 'js/library.js', 'js/app.js',
@@ -36,6 +36,9 @@ self.addEventListener('fetch', e => {
       if (res && (res.ok || res.type === 'opaque')) cache.put(req, res.clone());
       return res;
     });
+    if (/roms\.json/.test(req.url)) {
+      try { return await net(); } catch (err) { return hit || Response.error(); }
+    }
     if (hit) {
       if (!HEAVY.test(req.url)) net().catch(() => {}); // atualiza em segundo plano
       return hit;
