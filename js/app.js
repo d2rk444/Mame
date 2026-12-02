@@ -28,9 +28,17 @@
     }
   }
 
+  async function biosStatus() {
+    const el = $('#bios');
+    if (await Library.exists(NG.BIOS)) { el.textContent = 'BIOS: ' + NG.BIOS + ' encontrada ✓'; el.className = 'net ok'; }
+    else if ((await Store.names()).some(Library.isBios)) { el.textContent = 'BIOS: salva neste aparelho ✓'; el.className = 'net ok'; }
+    else { el.textContent = 'BIOS (neogeo.zip) NÃO encontrada – jogos Neo Geo darão erro "missing files".'; el.className = 'net'; el.style.color = '#ff6b6b'; }
+  }
+
   async function refresh() {
     const items = await Library.discover();
     render(items);
+    biosStatus();
     return items;
   }
 
