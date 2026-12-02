@@ -1,0 +1,2 @@
+Coloque aqui os .zip das ROMs (nome do romset FBNeo, ex.: kof98.zip) e a BIOS neogeo.zip.
+Depois rode, na raiz do projeto:  python tools.py roms
