@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Neo Geo">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#0b0b12">
+<title>Neo Geo Player</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main id="menu">
+  <header>
+    <h1>NEO<span>GEO</span> PLAYER</h1>
+    <p class="sub">FBNeo · botões na tela · controle · offline</p>
+  </header>
+
+  <section id="list" aria-label="Jogos"></section>
+
+  <div class="actions">
+    <label class="btn">＋ Adicionar ROM / BIOS<input id="file" type="file" accept=".zip,.7z" multiple></label>
+    <button id="clear" class="ghost">Limpar jogos do aparelho</button>
+  </div>
+
+  <div id="net" class="net"></div>
+  <small>Use apenas ROMs que você possui legalmente. Para jogar offline, abra uma vez com internet e inicie um jogo.</small>
+</main>
+
+<div id="stage" hidden>
+  <div id="game"></div>
+  <button id="back" title="Voltar ao menu">☰</button>
+</div>
+
+<script src="js/config.js"></script>
+<script src="js/storage.js"></script>
+<script src="js/library.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
